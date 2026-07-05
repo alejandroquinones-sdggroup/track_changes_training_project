@@ -1,5 +1,5 @@
 // Año para la transformación
-Let vYear = Year(AddMonths(Today(), -0));
+Let vYear = Year(AddMonths(Today(), -0))-1;
 
 Let vFechaCorte = Floor(YearStart(MakeDate('$(vYear)', 1, 1)));
 
@@ -212,7 +212,7 @@ FOR EACH vSource in 'MA', 'SSCC'
       Nombre,
       Apll.1º,
       Apll.2º,
-      CIF,
+      SubField(trim(CIF), '-', 1) as CIF,
       Empresa,
       Agrupación,
       F.I.,
@@ -574,8 +574,8 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '$(vNoInformadoString)'				AS [Costes organización],
         '$(vNoInformadoString)'				AS [Costes elegibles],
         '$(vNoInformadoString)'				AS [Costes elegibles admitidos],
-        '$(vNoInformadoString)'				AS [Costes Salariales],
         '$(vNoInformadoString)'				AS [Bonificación aplicada],
+        '$(vNoInformadoString)'				AS [Costes Salariales],
         '$(vNoInformadoString)'				AS [CF],
         '$(vNoInformadoString)'				AS [Mes Imputación],
         'Inscrito'							AS [Estado inscripción],
@@ -715,8 +715,12 @@ LOAD DISTINCT
     [EMPLSTATUS],
 
     //Posición
-    HRPOSITION
+    HRPOSITION,
 
+    //Divisón Empleado Infotipo 27
+    BUS_AREA,
+
+    [/BIC/ZEMP_SOCI]
 
 FROM '$(vQVD_Path_L0)\L0_SAP_MT_QEMPLOYEE.qvd'(qvd)
 WHERE [/BIC/ZHREX] = 'X'
@@ -735,6 +739,8 @@ LOAD
     [COMP_CODE],
     [HRWORKCNTR],
     [EMPLSTATUS],
+    BUS_AREA,
+    [/BIC/ZEMP_SOCI],
 
     //Asignamos a la posición 99999999 la situación anterior
     if(HRPOSITION = '99999999',
@@ -763,6 +769,8 @@ load
     [COMP_CODE],
     [HRWORKCNTR],
     [EMPLSTATUS],
+    BUS_AREA,
+    [/BIC/ZEMP_SOCI],
     
     if(HRPOSITION = '00000000', 
         if(Peek([ID Empleado], -1) = [ID Empleado], peek(HRPOSITION, -1)), HRPOSITION)         AS HRPOSITION,
@@ -933,13 +941,69 @@ LOAD DISTINCT
     HRPOSITION,
 
     //Código de la sociedad
-    COMP_CODE
+    COMP_CODE,
+
+    //División Infotipo 27
+    BUS_AREA,
+
+    [/BIC/ZEMP_SOCI]
     
 RESIDENT QEMPLOYEE;
 
 DROP FIELD DATEFROM_Nuevo, DATETO_Nuevo FROM Datos_GIF;
 
 DROP TABLE QEMPLOYEE;
+
+
+
+// ****** CIF DE LA SOCIEDAD (IntervalMatch) ***** PBP
+
+MCOMP_CODE_Tmp:
+LOAD Distinct
+    DATEFROM,
+    DATETO,
+    COMP_CODE           AS [/BIC/ZEMP_SOCI], // Lo renombramos para que cruce con el empleado
+    [/BIC/ZHR_CIFSO]    AS [CIF_SAP]         // Campo CIF que viene de SAP
+FROM [$(vQVD_Path_L0)\L0_SAP_M_MCOMP_CODE.qvd] (qvd)
+WHERE LEN(TRIM([/BIC/ZHR_CIFSO])) > 0;
+
+NoConcatenate
+[MCOMP_CODE_Tmp_2]:
+LOAD *,
+    (if(peek([/BIC/ZEMP_SOCI], -1) = [/BIC/ZEMP_SOCI], peek(DATETO, -1) + 1, $(vStartDate)))    AS DATEFROM_Nuevo
+RESIDENT MCOMP_CODE_Tmp
+ORDER BY [/BIC/ZEMP_SOCI], DATETO ASC;
+
+[MCOMP_CODE_FINAL]:
+LOAD *,
+    (if(peek([/BIC/ZEMP_SOCI], -1) = [/BIC/ZEMP_SOCI], (DATETO), $(vEndDate)))    AS DATETO_Nuevo
+RESIDENT MCOMP_CODE_Tmp_2
+ORDER BY [/BIC/ZEMP_SOCI], DATETO DESC;
+
+DROP TABLE MCOMP_CODE_Tmp;
+DROP TABLE MCOMP_CODE_Tmp_2;
+
+// IntervalMatch para MCOMP_CODE_FINAL
+Left Join (Datos_GIF)
+IntervalMatch(Date, [/BIC/ZEMP_SOCI])
+    MCOMP_CODE_INTERVAL:
+    LOAD DISTINCT
+        DATEFROM_Nuevo,
+        DATETO_Nuevo,
+        [/BIC/ZEMP_SOCI]
+    RESIDENT MCOMP_CODE_FINAL;
+
+// Traemos el campo CIF validado temporalmente
+Left Join (Datos_GIF)
+LOAD DISTINCT
+    DATEFROM_Nuevo,
+    DATETO_Nuevo,
+    [/BIC/ZEMP_SOCI],
+    [CIF_SAP]
+RESIDENT MCOMP_CODE_FINAL;
+
+DROP FIELD DATEFROM_Nuevo, DATETO_Nuevo FROM Datos_GIF;
+DROP TABLE MCOMP_CODE_FINAL;
 
 
 // ********************** Textos de la posición **********************
@@ -1250,14 +1314,22 @@ LOAD
 
     ApplyMap('MAPPING_TRADUCCION_CAMPO_MODALIDAD', [Modalidad], 'Unassigned')         AS [Modality],
 
-    ApplyMap('MAPPING_TRADUCCION_CAMPO_PERFIL_AF', [Perfil_AF], 'Unassigned')         AS [Training Action Profile]                                                                                
+    ApplyMap('MAPPING_TRADUCCION_CAMPO_PERFIL_AF', [Perfil_AF], 'Unassigned')         AS [Training Action Profile],
+
+    // Añadimos suma de los 3 costes para calcular el Crédito. PBP
+    num([Costes directos]) + num([Costes indirectos]) + num([Costes organización])    AS [Crédito],
+
+    // Lógica CIF: Priorizamos el de SAP validado temporalmente. Si está vacío, cogemos el de GIF.
+    if(len(trim([CIF_SAP])) > 0, [CIF_SAP], [CIF])                                    AS [CIF_Validado]                                                                        
 
 
 RESIDENT Datos_GIF;
 
 DROP TABLE Datos_GIF;
 
-DROP FIELDS [Función Etiqueta], [Función Orden], [Función Intermedia Etiqueta], [Función Intermedia Orden], [Función Reporting Etiqueta], [Función Reporting Orden] FROM Datos_GIF_Final;
+DROP FIELDS [Función Etiqueta], [Función Orden], [Función Intermedia Etiqueta], [Función Intermedia Orden], [Función Reporting Etiqueta], [Función Reporting Orden], [CIF], [CIF_SAP] FROM Datos_GIF_Final;
+
+RENAME FIELD [CIF_Validado]                 TO [CIF];
 
 
 // ************************ ASIGNACIÓN DE ATRIBUTOS DE FORMA MANUAL A EMPLEADOS QUE NO ESTÁN EN SAP  ************************ //
@@ -1336,8 +1408,9 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '$(vNoInformadoString)'				AS [Costes organización],
         '$(vNoInformadoString)'				AS [Costes elegibles],
         '$(vNoInformadoString)'				AS [Costes elegibles admitidos],
-        '$(vNoInformadoString)'			    AS [Costes Salariales],
         '$(vNoInformadoString)'				AS [Bonificación aplicada],
+        '$(vNoInformadoString)'			    AS [Costes Salariales],
+
         '$(vNoInformadoString)'				AS [CF],
         '$(vNoInformadoString)'				AS [Mes Imputación],
         'Inscrito'							AS [Estado inscripción],
@@ -1460,7 +1533,7 @@ LOAD
     //                                                                                              AS [Nombre Completo],
     alt(num([ID Empleado]), [ID Empleado]) & 
             ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1º]) & ' ' & UPPER([Apll.2º])	                AS [Nombre Completo],
-    trim(CIF)																						AS [CIF],
+    CIF																                                AS [CIF],
     if(trim(Empresa)='', 'No informado', trim(Empresa))												AS Empresa,	
     trim(Agrupación)																				AS [Agrupación],
     trim(F.I.)                                                                                      AS [F.I.],
@@ -1498,6 +1571,7 @@ LOAD
 	trim([CEA]) 																					AS [Costes elegibles admitidos],
 	trim([BA]) 																						AS [Bonificación aplicada],
     trim([CS])                                                                                      AS [Costes Salariales],
+
 	trim([CF]) 																						AS [CF],
     trim([Mes])																						AS [Mes Imputación],
     trim([Estado inscripción])																		AS [Estado inscripción],
@@ -1598,6 +1672,7 @@ LOAD
     //Código Sociedad para buscar el país para el INF
     trim([C.I Empresa])                                                                      AS [COMP_CODE],
 
+    Trim(SubField([División Financiera], '-', 1))                                            AS [BUS_AREA],
 
     'GIF'                                                                                    AS [Origen]
 
@@ -1719,7 +1794,7 @@ DROP TABLE Datos_GIF_Pais_Sociedad;
 
 // Creamos un flag que indica si el registro debe viajar al INF
 
-[DATOS_GIF]:
+[Datos_GIF]:
 LOAD 
     *,
 
@@ -1736,6 +1811,66 @@ FROM
     '$(vQVD_Path_L1)/L1_QVD_T_GIF_$(vYear).qvd'(qvd);
 
 
-STORE DATOS_GIF INTO '$(vQVD_Path_L1)/L1_QVD_T_GIF_$(vYear).qvd'(qvd);
+// Se añade la información de la delegación operativa para informe de crédito
+    
+Map_Delegacion_Texto:
+MAPPING LOAD
+    [/BIC/ZGBDELEGA],
+    TXTMD
+FROM [$(vQVD_Path_L0)\L0_SAP_MT_TZGBDELEGA.qvd] (qvd);
 
-DROP TABLE DATOS_GIF;
+QZGBELEMEN_Tmp:
+LOAD Distinct
+    DATEFROM,
+    DATETO,
+    [/BIC/ZGBELEMEN],
+    [/BIC/ZGBDELEGA]
+FROM [$(vQVD_Path_L0)\L0_SAP_MT_QZGBELEMEN.qvd] (qvd)
+WHERE LEN(TRIM([/BIC/ZGBDELEGA])) > 0;
+
+NoConcatenate
+[QZGBELEMEN_Tmp_2]:
+LOAD *,
+    (if(peek([/BIC/ZGBELEMEN], -1) = [/BIC/ZGBELEMEN], peek(DATETO, -1) + 1, $(vStartDate)))    AS DATEFROM_Nuevo
+RESIDENT QZGBELEMEN_Tmp
+ORDER BY [/BIC/ZGBELEMEN], DATETO ASC;
+
+[QZGBELEMEN]:
+LOAD *,
+    (if(peek([/BIC/ZGBELEMEN], -1) = [/BIC/ZGBELEMEN], (DATETO), $(vEndDate)))    AS DATETO_Nuevo
+RESIDENT QZGBELEMEN_Tmp_2
+ORDER BY [/BIC/ZGBELEMEN], DATETO DESC;
+
+DROP TABLE QZGBELEMEN_Tmp;
+DROP TABLE QZGBELEMEN_Tmp_2;
+
+
+
+
+// IntervalMatch para QZGBELEMEN
+Left Join (Datos_GIF)
+IntervalMatch(Date, [BUS_AREA])
+    QZGBELEMEN_INTERVAL:
+    LOAD DISTINCT
+        DATEFROM_Nuevo,
+        DATETO_Nuevo,
+        [/BIC/ZGBELEMEN] as [BUS_AREA]
+    RESIDENT QZGBELEMEN;
+    
+// Traemos los campos útiles de QZGBELEMEN
+Left Join (Datos_GIF)
+LOAD DISTINCT
+    DATEFROM_Nuevo,
+    DATETO_Nuevo,
+    [/BIC/ZGBELEMEN] as [BUS_AREA],
+    [/BIC/ZGBDELEGA] as [ID Delegación Operativa],
+    ApplyMap('Map_Delegacion_Texto',[/BIC/ZGBDELEGA], 'Sin asignar') as [Delegación Operativa]
+RESIDENT QZGBELEMEN;
+
+DROP FIELD DATEFROM_Nuevo, DATETO_Nuevo FROM Datos_GIF;
+DROP TABLE QZGBELEMEN;
+
+
+STORE Datos_GIF INTO '$(vQVD_Path_L1)/L1_QVD_T_GIF_$(vYear).qvd'(qvd);
+
+DROP TABLE Datos_GIF;
