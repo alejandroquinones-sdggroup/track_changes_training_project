@@ -1,4 +1,4 @@
-// AÒo para la transformaciÛn
+// A√±o para la transformaci√≥n
 Let vYear = Year(AddMonths(Today(), -0));
 
 Let vFechaCorte = Floor(YearStart(MakeDate('$(vYear)', 1, 1)));
@@ -24,7 +24,7 @@ FROM '$(vQVD_Path_L0)\L0_SAP_MT_HORGUNIT.qvd' (qvd)
 
     AND 
     
-    //ID tradicional de la jerarquÌa de Incorpora
+    //ID tradicional de la jerarqu√≠a de Incorpora
     HIEID = 'LVZ9QKN1X1WVF0KGSEQNANSQ6';
 ;
 
@@ -100,7 +100,7 @@ RESIDENT TextNode;
 
 DROP Table TextNode;
 
-//Nos quedamos solo con NODENAME3. El segundo campo (trim(subfield(....)) es el ˙ltimo nivel de la jerarquÌa, que coincide con el ORGUNIT de la QEMPLOYEE
+//Nos quedamos solo con NODENAME3. El segundo campo (trim(subfield(....)) es el √∫ltimo nivel de la jerarqu√≠a, que coincide con el ORGUNIT de la QEMPLOYEE
 Mapping_Unidad_Organizativa:
 MAPPING LOAD DISTINCT
 	Fecha & '_' & Trim(SubField(JERARQUIA,'|',-1)) 					AS Key, 
@@ -110,7 +110,7 @@ RESIDENT Hierarchy_Temp;
 DROP TABLE Hierarchy_Temp;
     
     /*
-//Cuando el ID del empleado viene como vacÌo, le asociamos el DNI     
+//Cuando el ID del empleado viene como vac√≠o, le asociamos el DNI     
 [DNI_ID_EMPLEADO]:
 LOAD DISTINCT
     [NIF],
@@ -123,7 +123,7 @@ WHERE NOT ISNULL([ID Empleado]) AND len(trim([ID Empleado]))>0 AND num([ID Emple
 
 
 
-//Cuando el ID del empleado viene como vacÌo, le asociamos el DNI     
+//Cuando el ID del empleado viene como vac√≠o, le asociamos el DNI     
 MAPPING_DNI_ID_EMPLEADO:
 MAPPING LOAD DISTINCT
     [NIF],
@@ -168,7 +168,7 @@ FROM [$(vQVD_Path_L0)/L0_EXCEL_M_Traduccion_Campo_Perfil_AF.qvd]
 
 
 
-////////// *************** LIMPIEZA DE ID EMPLEADO INCORRECTOS/VACÕOS/NOSAP/PRELAB/AGREGADOS *********
+////////// *************** LIMPIEZA DE ID EMPLEADO INCORRECTOS/VAC√çOS/NOSAP/PRELAB/AGREGADOS *********
 //Con el listado MAPPING_NIF_EMPLEADO corregimos el ID de empleado usando el NIF del empleado, que es obligatorio en GIF y todos los empleados lo tienen cumplimentado
 
 
@@ -198,23 +198,23 @@ FOR EACH vSource in 'MA', 'SSCC'
   LOAD
       ApplyMap('MAPPING_NIF_EMPLEADO', NIF, [ID Empleado])													as [ID Empleado],
 
-      //AÒadimos una marca si se ha modificado el ID del empleado
+      //A√±adimos una marca si se ha modificado el ID del empleado
       if(ApplyMap('MAPPING_NIF_EMPLEADO', NIF, 'Sin asignar') <> 'Sin asignar', 'ID Listado NIF Incorpora', 'ID Original GIF')	
                                                                                                             as Marca_ID_Empleado,
       [ID Empleado]																							as [ID Empleado Original GIF],
       /////
 
-      AÒo,
+      A√±o,
       NombreAreaNegocio,
       Id,
       NIF,
-      "N˙mero empleado",
+      "N√∫mero empleado",
       Nombre,
-      Apll.1∫,
-      Apll.2∫,
+      Apll.1¬∫,
+      Apll.2¬∫,
       CIF,
       Empresa,
-      AgrupaciÛn,
+      Agrupaci√≥n,
       F.I.,
       AF,
       G,
@@ -231,32 +231,32 @@ FOR EACH vSource in 'MA', 'SSCC'
       FD,
       Exce.,
       ERTE,
-      "¡rea de Negocio",
+      "√Årea de Negocio",
       Zona,
-      DelegaciÛn,
-      FunciÛn,
+      Delegaci√≥n,
+      Funci√≥n,
       "Centro de trabajo",
-      "DirecciÛn General",
-      DirecciÛn,
-      "DivisiÛn Financiera",
+      "Direcci√≥n General",
+      Direcci√≥n,
+      "Divisi√≥n Financiera",
       "Reporting NF",
       "Nivel NF",
-      "CategorÌa NF",
-      "Clave OrganizaciÛn",
+      "Categor√≠a NF",
+      "Clave Organizaci√≥n",
       Puesto,
-      "PaÌs (C.T.)",
-      "RegiÛn (C.T.)",
-      "PoblaciÛn (C.T.)",
-      Sub·rea,
-      "¡rea NÛmina",
+      "Pa√≠s (C.T.)",
+      "Regi√≥n (C.T.)",
+      "Poblaci√≥n (C.T.)",
+      Sub√°rea,
+      "√Årea N√≥mina",
       "Familia puestos",
-      "Estructura/ProducciÛn",
-      "Soporte a producciÛn",
+      "Estructura/Producci√≥n",
+      "Soporte a producci√≥n",
       "Responsable del empleado",
-      "Responsable email formaciÛn",
+      "Responsable email formaci√≥n",
       "Responsable email seguimientos",
       "Responsable ID",
-      "Responsable de la formaciÛn",
+      "Responsable de la formaci√≥n",
       CD,
       CI,
       CO,
@@ -267,9 +267,9 @@ FOR EACH vSource in 'MA', 'SSCC'
       CF,
       Mes,
       "% As.",
-      "Estado inscripciÛn",
-      "Subestado inscripciÛn",
-      ClasificaciÛn,
+      "Estado inscripci√≥n",
+      "Subestado inscripci√≥n",
+      Clasificaci√≥n,
       Finalizado,
       Aprovechamiento,
       Bonificable,
@@ -280,9 +280,9 @@ FOR EACH vSource in 'MA', 'SSCC'
       "G. Anulado",
       "G. Bonificable",
       Modalidad,
-      "DenominaciÛn AF",
-      "DenominaciÛn G",
-      "CÛdigo Interno",
+      "Denominaci√≥n AF",
+      "Denominaci√≥n G",
+      "C√≥digo Interno",
       HP,
       HT,
       "Fase (G)",
@@ -294,17 +294,17 @@ FOR EACH vSource in 'MA', 'SSCC'
       "CP I.",
       Localidad,
       "Serie Fac CD",
-      "N∫ Fac CD",
+      "N¬∫ Fac CD",
       "Fecha Fac CD",
       "Serie Fac CI",
-      "N∫ Fac CI",
+      "N¬∫ Fac CI",
       "Fecha Fac CI",
       "Serie Fac CO",
-      "N∫ Fac CO",
+      "N¬∫ Fac CO",
       "Fecha Fac CO",
-      "¡rea de conocimiento",
-      CategorÌa,
-      SubcategorÌa,
+      "√Årea de conocimiento",
+      Categor√≠a,
+      Subcategor√≠a,
       Especialidad,
 
       replace([C.I Empresa], chr(34), '')           AS [C.I Empresa]
@@ -332,8 +332,8 @@ LOAD
 
     Marca_ID_Empleado,
 
-    //AÒo,
-    NombreAreaNegocio                                                                               AS [¡rea de negocio],
+    //A√±o,
+    NombreAreaNegocio                                                                               AS [√Årea de negocio],
     //[ID Empleado],
 
     //ApplyMap('MAPPING_DNI_ID_EMPLEADO', trim(NIF), [ID Empleado])                                   as [ID Empleado],
@@ -348,21 +348,21 @@ LOAD
     trim(NIF)																						AS [NIF],
    /* num(if(isnull([ID Empleado]) or num([ID Empleado]='0'), 
     				ApplyMap('MAPPING_DNI_ID_EMPLEADO', trim(NIF), null()), [ID Empleado]))     
-                        & ' - ' & Nombre & ' ' & [Apll.1∫] & ' ' &[Apll.2∫]							AS [Nombre Completo],
+                        & ' - ' & Nombre & ' ' & [Apll.1¬∫] & ' ' &[Apll.2¬∫]							AS [Nombre Completo],
 
                         */
 
     alt(num([ID Empleado]), [ID Empleado]) & 
-            ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1∫]) & ' ' & UPPER([Apll.2∫])	                AS [Nombre Completo],
+            ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1¬∫]) & ' ' & UPPER([Apll.2¬∫])	                AS [Nombre Completo],
     //num(if(ISNULL([ID Empleado]) OR len(trim([ID Empleado]))=0 OR num([ID Empleado])='0', 
     //				ApplyMap('MAPPING_DNI_ID_EMPLEADO', trim(NIF), null()), [ID Empleado]))     
-    //                   & ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1∫]) & ' ' & UPPER([Apll.2∫])	AS [Nombre Completo],                    
+    //                   & ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1¬∫]) & ' ' & UPPER([Apll.2¬∫])	AS [Nombre Completo],                    
     trim(CIF)																						AS [CIF],
     if(trim(Empresa)='', 'No informado', trim(Empresa))												AS Empresa,	
-    trim(AgrupaciÛn)																				AS [AgrupaciÛn],
+    trim(Agrupaci√≥n)																				AS [Agrupaci√≥n],
     trim(F.I.)                                                                                      AS [F.I.],
-    if(trim(F.I.) ='SÌ' or trim(F.I.)='Si', 'FormaciÛn interna', 
-    		If(trim(F.I.)='No', 'FormaciÛn externa', 'FormaciÛn mixta'))							AS [Tipo de acciÛn],
+    if(trim(F.I.) ='S√≠' or trim(F.I.)='Si', 'Formaci√≥n interna', 
+    		If(trim(F.I.)='No', 'Formaci√≥n externa', 'Formaci√≥n mixta'))							AS [Tipo de acci√≥n],
 
     trim(AF)																						AS [AF],
     trim(G)																							AS [G],
@@ -376,42 +376,42 @@ LOAD
     trim([NE])																						AS [NE],
     trim([CCC])																						AS [CCC],
     if(trim([Zona]) = '', 'No informado', trim([Zona]))												AS [Zona],
-    if(trim([DelegaciÛn]) = '', 'No informado', trim([DelegaciÛn]))									AS [DelegaciÛn],
+    if(trim([Delegaci√≥n]) = '', 'No informado', trim([Delegaci√≥n]))									AS [Delegaci√≥n],
     trim([Centro de trabajo])																		AS [Centro de trabajo],
-    trim([DirecciÛn General])																		AS [DirecciÛn General],
-    trim([DivisiÛn Financiera])																		AS [DivisiÛn Financiera],
-    //trim([Clave OrganizaciÛn])																	AS [Clave OrganizaciÛn],
+    trim([Direcci√≥n General])																		AS [Direcci√≥n General],
+    trim([Divisi√≥n Financiera])																		AS [Divisi√≥n Financiera],
+    //trim([Clave Organizaci√≥n])																	AS [Clave Organizaci√≥n],
     //trim([Puesto])																				AS Puesto,
-    trim([PaÌs (C.T.)])																				AS [PaÌs (C.T.)],
-    trim([RegiÛn (C.T.)])																			AS [RegiÛn (C.T.)],
-    trim([PoblaciÛn (C.T.)])																		AS [PoblaciÛn (C.T.)],
+    trim([Pa√≠s (C.T.)])																				AS [Pa√≠s (C.T.)],
+    trim([Regi√≥n (C.T.)])																			AS [Regi√≥n (C.T.)],
+    trim([Poblaci√≥n (C.T.)])																		AS [Poblaci√≥n (C.T.)],
     if(trim([Familia puestos]) = '', 'No informado', [Familia puestos])								AS [Familia puestos],
     trim([CD])																						AS [Costes directos],
 	trim([CI]) 																						AS [Costes indirectos],
-	trim([CO]) 																						AS [Costes organizaciÛn],
+	trim([CO]) 																						AS [Costes organizaci√≥n],
 	trim([CE]) 																						AS [Costes elegibles],
 	trim([CEA]) 																					AS [Costes elegibles admitidos],
-	trim([BA]) 																						AS [BonificaciÛn aplicada],
+	trim([BA]) 																						AS [Bonificaci√≥n aplicada],
     trim([CS])                                                                                      AS [Costes Salariales],
 	trim([CF]) 																						AS [CF],
-    trim([Mes])																						AS [Mes ImputaciÛn],
-    trim([Estado inscripciÛn])																		AS [Estado inscripciÛn],
-    trim([ClasificaciÛn])																			AS [ClasificaciÛn],
+    trim([Mes])																						AS [Mes Imputaci√≥n],
+    trim([Estado inscripci√≥n])																		AS [Estado inscripci√≥n],
+    trim([Clasificaci√≥n])																			AS [Clasificaci√≥n],
     trim([Finalizado])																				AS [Finalizado],
-    if(trim(Bonificable)='SÌ' or trim(Bonificable)='Si', 'SÌ', 'No')								AS [Bonificable],
+    if(trim(Bonificable)='S√≠' or trim(Bonificable)='Si', 'S√≠', 'No')								AS [Bonificable],
     trim([CEV])																						AS [CEV],
     trim([DIP])																						AS [DIP],
     trim([CP])																						AS [CP],
     trim([G. Anulado])																			    AS [G. Anulado],
     trim([G. Bonificable])																			AS [G. Bonificable],
     trim([Modalidad])																				AS [Modalidad],
-    trim([DenominaciÛn AF])																			AS [Denominacion AF],
+    trim([Denominaci√≥n AF])																			AS [Denominacion AF],
     if(len(trim([HP])) =0,   0,	num([HP])) 															AS [HP],
     if(isnull([HT]), 0, num([HT]))																	AS [HT],
     if(trim([Perfil (G)])='', 'No informado', trim([Perfil (G)]))									AS [Perfil_AF],
-    if(trim([¡rea de conocimiento])='', 'No informado', trim([¡rea de conocimiento]))				AS [¡rea de conocimiento],
-    trim([CategorÌa])																				AS [CategorÌa],
-    trim([SubcategorÌa])																			AS [SubcategorÌa],
+    if(trim([√Årea de conocimiento])='', 'No informado', trim([√Årea de conocimiento]))				AS [√Årea de conocimiento],
+    trim([Categor√≠a])																				AS [Categor√≠a],
+    trim([Subcategor√≠a])																			AS [Subcategor√≠a],
     trim([Especialidad])																			AS [Especialidad]
 FROM [$(vQVD_Path_L0)/L0_EXCEL_T_InformeFormacion_ID_Corregido_$(vYear).qvd]
 (qvd)
@@ -435,7 +435,7 @@ WHERE
 
     AND
 
-    //En la fecha de inicio de la formaciÛn, la persona no tenÌa un contrato activo (no existe en Incorpora)
+    //En la fecha de inicio de la formaci√≥n, la persona no ten√≠a un contrato activo (no existe en Incorpora)
     [ID Empleado] <> '00000000'
 
     AND 
@@ -443,7 +443,7 @@ WHERE
     len(trim([ID Empleado])) > 0
 
 
-    //A partir de la integraciÛn full con Incorpora (mayo 2025), se marcan como NOSAP y PRELAB
+    //A partir de la integraci√≥n full con Incorpora (mayo 2025), se marcan como NOSAP y PRELAB
     AND NOT WildMatch([ID Empleado], '*NOSAP*', '*PRELAB*', '*OLD*')
 
 ;
@@ -493,7 +493,7 @@ MAPPING LOAD
 INLINE 
 [
 	Formacion_Interna_Original, Formacion_Interna_Mapeado
-    Si,			   				SÌ
+    Si,			   				S√≠
     No,			  				No
 ]
 ;
@@ -520,31 +520,31 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
     LOAD
         'Fichero'                                                               AS Origen,
         RowNo()																	AS AutoId,
-        'SERVICIOS MEDIO AMBIENTALES' 											AS [¡rea de negocio],	
-        ApplyMap('MAPPING_PAISES', UPPER(TRIM([PaÌs])), [PaÌs])					AS [PaÌs_Fichero],
+        'SERVICIOS MEDIO AMBIENTALES' 											AS [√Årea de negocio],	
+        ApplyMap('MAPPING_PAISES', UPPER(TRIM([Pa√≠s])), [Pa√≠s])					AS [Pa√≠s_Fichero],
         
         alt(num(num#([ID Empleado])), [ID Empleado]) 							AS [ID Empleado],
         
         
-        //Generamos una clave ˙nica para cada formaciÛn dado que no tienen el Id de GIF y es un campo vital para   
+        //Generamos una clave √∫nica para cada formaci√≥n dado que no tienen el Id de GIF y es un campo vital para   
         'NOGIF'&'_'&RowNo()														AS [Id],
         '$(vNoInformadoString)'													AS [NIF],
          
          [ID Empleado] & ' - ' & UPPER(Nombre) & ' '
-         			& UPPER(  Apll.1∫) & ' ' & UPPER(  Apll.2∫)					AS [Nombre Completo],
+         			& UPPER(  Apll.1¬∫) & ' ' & UPPER(  Apll.2¬∫)					AS [Nombre Completo],
         '$(vNoInformadoString)'													AS [CIF],
         '$(vNoInformadoString)'													AS [Empresa],
-         ApplyMap('MAPPING_PAISES', UPPER(TRIM([PaÌs])), [PaÌs])				AS [AgrupaciÛn],
+         ApplyMap('MAPPING_PAISES', UPPER(TRIM([Pa√≠s])), [Pa√≠s])				AS [Agrupaci√≥n],
         ApplyMap('MAPPING_FORMACION_INTERNA', UPPER(TRIM([F.I.])))				AS [F.I.],
         Pick(
             Match(
                 ApplyMap('MAPPING_FORMACION_INTERNA', UPPER(TRIM([F.I.])), 'Sin asignar'),
-                'SÌ', 'No'
+                'S√≠', 'No'
             ), 
-                'FormaciÛn interna', 
-                'FormaciÛn externa')                                            AS [Tipo de acciÛn],
-        'NO_GIF'&' - ' & Autonumber([DenominaciÛn AF])				            AS [AF],
-        'NO_GIF'&' - ' & Autonumber([DenominaciÛn AF])					        AS [G],
+                'Formaci√≥n interna', 
+                'Formaci√≥n externa')                                            AS [Tipo de acci√≥n],
+        'NO_GIF'&' - ' & Autonumber([Denominaci√≥n AF])				            AS [AF],
+        'NO_GIF'&' - ' & Autonumber([Denominaci√≥n AF])					        AS [G],
     // 	Floor(Date(Date#("COURSE START DATE 
     // (mandatory)", 'DD/MM/YYYY'), 'DD/MM/YYYY'))
     // 										AS [Date],
@@ -561,25 +561,25 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '$(vNoInformadoString)'				AS [NE],
         '$(vNoInformadoString)'				AS [CCC],
         Zona								AS [Zona],
-        '$(vNoInformadoString)'				AS [DelegaciÛn],
+        '$(vNoInformadoString)'				AS [Delegaci√≥n],
         '$(vNoInformadoString)'				AS [Centro de trabajo],
-        '$(vNoInformadoString)'				AS [DirecciÛn General],
-        '$(vNoInformadoString)'				AS [DivisiÛn Financiera],
-        '$(vNoInformadoString)'				AS [PaÌs (C.T.)],
-        '$(vNoInformadoString)'				AS [RegiÛn (C.T.)],
-        '$(vNoInformadoString)'				AS [PoblaciÛn (C.T.)],
+        '$(vNoInformadoString)'				AS [Direcci√≥n General],
+        '$(vNoInformadoString)'				AS [Divisi√≥n Financiera],
+        '$(vNoInformadoString)'				AS [Pa√≠s (C.T.)],
+        '$(vNoInformadoString)'				AS [Regi√≥n (C.T.)],
+        '$(vNoInformadoString)'				AS [Poblaci√≥n (C.T.)],
         '$(vNoInformadoString)'				AS [Familia puestos],
         '$(vNoInformadoString)'				AS [Costes directos],
         '$(vNoInformadoString)'				AS [Costes indirectos],
-        '$(vNoInformadoString)'				AS [Costes organizaciÛn],
+        '$(vNoInformadoString)'				AS [Costes organizaci√≥n],
         '$(vNoInformadoString)'				AS [Costes elegibles],
         '$(vNoInformadoString)'				AS [Costes elegibles admitidos],
         '$(vNoInformadoString)'				AS [Costes Salariales],
-        '$(vNoInformadoString)'				AS [BonificaciÛn aplicada],
+        '$(vNoInformadoString)'				AS [Bonificaci√≥n aplicada],
         '$(vNoInformadoString)'				AS [CF],
-        '$(vNoInformadoString)'				AS [Mes ImputaciÛn],
-        'Inscrito'							AS [Estado inscripciÛn],
-        '$(vNoInformadoString)'				AS [ClasificaciÛn],
+        '$(vNoInformadoString)'				AS [Mes Imputaci√≥n],
+        'Inscrito'							AS [Estado inscripci√≥n],
+        '$(vNoInformadoString)'				AS [Clasificaci√≥n],
         'Finalizado'						AS Finalizado,
         CAPITALIZE(TRIM(Bonificable))		AS Bonificable,
         '$(vNoInformadoString)'				AS CEV,
@@ -589,27 +589,27 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '$(vNoInformadoString)'				AS [G. Bonificable],
         ApplyMap('MAPPING_MODALIDAD', UPPER(TRIM(Modalidad)), Modalidad)	AS [Modalidad],
 
-        [DenominaciÛn AF]					AS [Denominacion AF],
+        [Denominaci√≥n AF]					AS [Denominacion AF],
         
         0									AS [HT],
-        [DuraciÛn Curso]					AS [HP],
+        [Duraci√≥n Curso]					AS [HP],
         Perfil_AF							AS [Perfil_AF],
         
         //Eliminamos espacios para corregir acciones formativas que no se separan correctamente
-        trim(subfield(ApplyMap('MAPPING_TEXTO_AREA_CONOCIMIENTO', text(replace(UPPER("¡rea de conocimiento"), ' ', '')), "¡rea de conocimiento"), '_', 1))
-                                            AS [¡rea de conocimiento],
-        '$(vNoInformadoString)'				AS [CategorÌa],
-        '$(vNoInformadoString)'				AS SubcategorÌa,
+        trim(subfield(ApplyMap('MAPPING_TEXTO_AREA_CONOCIMIENTO', text(replace(UPPER("√Årea de conocimiento"), ' ', '')), "√Årea de conocimiento"), '_', 1))
+                                            AS [√Årea de conocimiento],
+        '$(vNoInformadoString)'				AS [Categor√≠a],
+        '$(vNoInformadoString)'				AS Subcategor√≠a,
         '$(vNoInformadoString)'				AS [Especialidad],
         Fichero_Origen,
-        'Ficheros Resto PaÌses'             AS Marca_ID_Empleado
+        'Ficheros Resto Pa√≠ses'             AS Marca_ID_Empleado
         
     FROM [$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd]   
     (qvd)
     
     WHERE 
     
-    //Solo incluimos empleados, dado que se les buscar· sus atributos en SAP
+    //Solo incluimos empleados, dado que se les buscar√° sus atributos en SAP
    	NOT WILDMATCH([ID Empleado], 'NOSAP*')
     ;
 
@@ -670,7 +670,7 @@ FROM '$(vQVD_Path_L0)/L0_EXCEL_M_NivelesFuncionales.qvd'(qvd);
 
 
 
-//De la QEMPLOYEE, obtenemos el ID de la funciÛn, el gÈnero, la unidad organizativa y el status del empleado
+//De la QEMPLOYEE, obtenemos el ID de la funci√≥n, el g√©nero, la unidad organizativa y el status del empleado
 // QEMPLOYEE:
 // LOAD DISTINCT
 //     num#(EMPLOYEE)																					AS [ID Empleado],  
@@ -701,7 +701,7 @@ LOAD DISTINCT
     num(DATETO)			as DATETO,
     num#(EMPLOYEE)		AS [ID Empleado],  
 
-    //ID para unir con la funciÛn (tabla ZHR_ANF)
+    //ID para unir con la funci√≥n (tabla ZHR_ANF)
     JOB,
 
     //ID para unir con la unidad organizativa (TORGUNIT)
@@ -711,10 +711,10 @@ LOAD DISTINCT
     
     [HRWORKCNTR],
     
-    //Clave para identificar si el empleado est· activo
+    //Clave para identificar si el empleado est√° activo
     [EMPLSTATUS],
 
-    //PosiciÛn
+    //Posici√≥n
     HRPOSITION
 
 
@@ -736,7 +736,7 @@ LOAD
     [HRWORKCNTR],
     [EMPLSTATUS],
 
-    //Asignamos a la posiciÛn 99999999 la situaciÛn anterior
+    //Asignamos a la posici√≥n 99999999 la situaci√≥n anterior
     if(HRPOSITION = '99999999',
         if(peek([ID Empleado], -1) = [ID Empleado] and peek(HRPOSITION, -1) <> '99999999',peek(HRPOSITION, -1),
                 if(peek([ID Empleado], -2) = [ID Empleado] and peek(HRPOSITION, -2) <> '99999999',  peek(HRPOSITION, -2),
@@ -793,7 +793,7 @@ drop table QEMPLOYEE_Tmp_2;
 
 
 
-//Maestro de gÈnero y fecha de nacimiento
+//Maestro de g√©nero y fecha de nacimiento
 // QPERSON:
 // LOAD Distinct
 // 	num#(PERSON)																					AS [ID Empleado],
@@ -848,7 +848,7 @@ DROP TABLE QPERSON_Tmp_2;
 
 
 
-//Texto GÈnero
+//Texto G√©nero
 Map_Texto_Genero_S:
 MAPPING 
 LOAD Distinct
@@ -920,19 +920,19 @@ LOAD DISTINCT
     DATETO_Nuevo,
     [ID Empleado],
 
-    //ID para unir con la funciÛn (tabla ZHR_ANF)
-    JOB															AS [ID FunciÛn],
+    //ID para unir con la funci√≥n (tabla ZHR_ANF)
+    JOB															AS [ID Funci√≥n],
 
     //ID para unir con la unidad organizativa (TORGUNIT)
     [ORGUNIT],
     
-    //Clave para identificar si el empleado est· activo
+    //Clave para identificar si el empleado est√° activo
     [EMPLSTATUS],
 
-    //PosiciÛn
+    //Posici√≥n
     HRPOSITION,
 
-    //CÛdigo de la sociedad
+    //C√≥digo de la sociedad
     COMP_CODE
     
 RESIDENT QEMPLOYEE;
@@ -942,10 +942,10 @@ DROP FIELD DATEFROM_Nuevo, DATETO_Nuevo FROM Datos_GIF;
 DROP TABLE QEMPLOYEE;
 
 
-// ********************** Textos de la posiciÛn **********************
+// ********************** Textos de la posici√≥n **********************
 
-//Hay posiciones que SOLO se crean en inglÈs, por lo que hay que hacer un mapeo con el ID de la posiciÛn, BEGDA y ENDDA
-//para no duplicar la posiciÛn y quedarnos con el idioma espaÒol, preferentemente
+//Hay posiciones que SOLO se crean en ingl√©s, por lo que hay que hacer un mapeo con el ID de la posici√≥n, BEGDA y ENDDA
+//para no duplicar la posici√≥n y quedarnos con el idioma espa√±ol, preferentemente
 //L0_SAP_M_THRPOSITION:
 // LOAD 
 //     HRPOSITION,
@@ -984,14 +984,14 @@ DROP TABLE QEMPLOYEE;
 // WHERE 
 // 	Year(DATETO)>=$(vYear) and Year(DATEFROM)<=$(vYear) and LANGU = 'E'
 // AND	
-// 	//Con este mapeo SOLO nos quedamos con las posiciones de inglÈs que NO existan en espaÒol
+// 	//Con este mapeo SOLO nos quedamos con las posiciones de ingl√©s que NO existan en espa√±ol
 // 	ApplyMap('MAPPING_POSICIONES_EN_ESPANOL', HRPOSITION, 'Sin asignar') <> 1
 // ;
 
 
 
 
-//Ampliamos las fechas por arriba y abajo a cada tabla para cumplimentar atributos en cursos en los que la fecha no coincide con la matriculaciÛn.
+//Ampliamos las fechas por arriba y abajo a cada tabla para cumplimentar atributos en cursos en los que la fecha no coincide con la matriculaci√≥n.
 
 L0_SAP_M_THRPOSITION_Tmp:
 LOAD 
@@ -1030,7 +1030,7 @@ FROM
 WHERE 
 	LANGU = 'E'
 AND	
-	//Con este mapeo SOLO nos quedamos con las posiciones de inglÈs que NO existan en espaÒol
+	//Con este mapeo SOLO nos quedamos con las posiciones de ingl√©s que NO existan en espa√±ol
 	ApplyMap('MAPPING_POSICIONES_EN_ESPANOL', HRPOSITION, 'Sin asignar') <> 1
 ;
 
@@ -1065,7 +1065,7 @@ drop table L0_SAP_M_THRPOSITION_Tmp_2;
 
 
 
-//Unimos GIF con el texto de la posiciÛn
+//Unimos GIF con el texto de la posici√≥n
 Left Join (Datos_GIF)	
 IntervalMatch(Date, HRPOSITION)
 	QE_INTERVAL:
@@ -1077,7 +1077,7 @@ IntervalMatch(Date, HRPOSITION)
     
 
 
-//Textos de la posiciÛn
+//Textos de la posici√≥n
 Left Join(Datos_GIF)
 LOAD DISTINCT
 	DATEFROM_Nuevo,
@@ -1099,13 +1099,13 @@ DROP TABLE L0_SAP_M_THRPOSITION;
 // LOAD Distinct
 //     If(FLOOR([Validez de]) <=$(vFechaCorte),$(vFechaCorte), Floor([Validez de]))			AS DATEFROM,														
 //     If([Validez a] > YearEnd(Today()), Floor(YearEnd(Today())), floor([Validez a])) 		AS DATETO,
-//     Text([FunciÛn])																			AS [ID FunciÛn],
-//     Num(CategorÌa)                                                                          AS [FunciÛn Orden],
-//     [Nivel]                                                                                 AS [FunciÛn Intermedia Orden],
-//     [Nivel TEXT]                                                                            AS [FunciÛn Intermedia Etiqueta],
-//     [FunciÛn TEXT]																		    AS [FunciÛn Etiqueta],
-//     [Reporting TEXT]																		AS [FunciÛn Reporting Etiqueta],
-//     ApplyMap('MAP_ZHR_ANF',[Reporting TEXT],Null())                                         AS [FunciÛn Reporting Orden]
+//     Text([Funci√≥n])																			AS [ID Funci√≥n],
+//     Num(Categor√≠a)                                                                          AS [Funci√≥n Orden],
+//     [Nivel]                                                                                 AS [Funci√≥n Intermedia Orden],
+//     [Nivel TEXT]                                                                            AS [Funci√≥n Intermedia Etiqueta],
+//     [Funci√≥n TEXT]																		    AS [Funci√≥n Etiqueta],
+//     [Reporting TEXT]																		AS [Funci√≥n Reporting Etiqueta],
+//     ApplyMap('MAP_ZHR_ANF',[Reporting TEXT],Null())                                         AS [Funci√≥n Reporting Orden]
 
 // FROM '$(vQVD_Path_L0)\L0_SAP_MT_ZHR_ANF.qvd' (qvd)
 // 	WHERE [Validez a] >= '$(vFechaCorte)'
@@ -1119,13 +1119,13 @@ ZHR_ANF_Tmp:
 LOAD Distinct
     Floor([Validez de])																		AS DATEFROM,														
     floor([Validez a]) 																		AS DATETO,
-    Text([FunciÛn])																			AS [ID FunciÛn],
-    Num(CategorÌa)                                                                          AS [FunciÛn Orden],
-    [Nivel]                                                                                 AS [FunciÛn Intermedia Orden],
-    [Nivel TEXT]                                                                            AS [FunciÛn Intermedia Etiqueta],
-    [FunciÛn TEXT]																		    AS [FunciÛn Etiqueta],
-    [Reporting TEXT]																		AS [FunciÛn Reporting Etiqueta],
-    ApplyMap('MAP_ZHR_ANF',[Reporting TEXT],Null())                                         AS [FunciÛn Reporting Orden]
+    Text([Funci√≥n])																			AS [ID Funci√≥n],
+    Num(Categor√≠a)                                                                          AS [Funci√≥n Orden],
+    [Nivel]                                                                                 AS [Funci√≥n Intermedia Orden],
+    [Nivel TEXT]                                                                            AS [Funci√≥n Intermedia Etiqueta],
+    [Funci√≥n TEXT]																		    AS [Funci√≥n Etiqueta],
+    [Reporting TEXT]																		AS [Funci√≥n Reporting Etiqueta],
+    ApplyMap('MAP_ZHR_ANF',[Reporting TEXT],Null())                                         AS [Funci√≥n Reporting Orden]
 
 FROM '$(vQVD_Path_L0)\L0_SAP_MT_ZHR_ANF.qvd' (qvd)
     ;
@@ -1133,20 +1133,20 @@ FROM '$(vQVD_Path_L0)\L0_SAP_MT_ZHR_ANF.qvd' (qvd)
 
 [ZHR_ANF_Tmp_2]:
 LOAD *,
-	(if(peek([ID FunciÛn], -1) = [ID FunciÛn], peek(DATETO, -1) + 1 ,$(vStartDate)))		AS DATEFROM_Nuevo
+	(if(peek([ID Funci√≥n], -1) = [ID Funci√≥n], peek(DATETO, -1) + 1 ,$(vStartDate)))		AS DATEFROM_Nuevo
 
 RESIDENT ZHR_ANF_Tmp
 
-ORDER BY [ID FunciÛn], DATETO asc
+ORDER BY [ID Funci√≥n], DATETO asc
 ;
 
 [ZHR_ANF]:
 load *,	
-	(if(peek([ID FunciÛn], -1) = [ID FunciÛn],  (DATETO) , $(vEndDate)))		AS DATETO_Nuevo
+	(if(peek([ID Funci√≥n], -1) = [ID Funci√≥n],  (DATETO) , $(vEndDate)))		AS DATETO_Nuevo
 
 RESIDENT ZHR_ANF_Tmp_2
 
-ORDER BY [ID FunciÛn], DATETO DESC
+ORDER BY [ID Funci√≥n], DATETO DESC
 ;
 
 
@@ -1156,52 +1156,52 @@ drop table ZHR_ANF_Tmp_2;
 
 
 Left Join (Datos_GIF)
-IntervalMatch(Date, [ID FunciÛn])
+IntervalMatch(Date, [ID Funci√≥n])
 	ZHR_ANF_TEMP_INTERVAL:
     LOAD Distinct
     	DATEFROM_Nuevo,
         DATETO_Nuevo,
-        [ID FunciÛn]
+        [ID Funci√≥n]
     RESIDENT ZHR_ANF;
 
 Left Join (Datos_GIF)
 	LOAD Distinct
         DATEFROM_Nuevo,														
         DATETO_Nuevo,		
-        [ID FunciÛn],
-        [FunciÛn Etiqueta],
-        [FunciÛn Orden],
-        [FunciÛn Reporting Etiqueta],
-        [FunciÛn Reporting Orden],
-        [FunciÛn Intermedia Etiqueta],
-        [FunciÛn Intermedia Orden]
+        [ID Funci√≥n],
+        [Funci√≥n Etiqueta],
+        [Funci√≥n Orden],
+        [Funci√≥n Reporting Etiqueta],
+        [Funci√≥n Reporting Orden],
+        [Funci√≥n Intermedia Etiqueta],
+        [Funci√≥n Intermedia Orden]
     RESIDENT ZHR_ANF;
 
 DROP TABLE ZHR_ANF;
 DROP FIELDS DATEFROM_Nuevo, DATETO_Nuevo FROM Datos_GIF;
 
 
-// ************************ ASIGNACI”N DE ATRIBUTOS A EMPLEADOS QUE EST¡N EN SAP  ************************ //
+// ************************ ASIGNACI√ìN DE ATRIBUTOS A EMPLEADOS QUE EST√ÅN EN SAP  ************************ //
 Datos_GIF_Final:
 LOAD
 	*,
-    Dual([FunciÛn Reporting Etiqueta], [FunciÛn Reporting Orden])					AS [Nivel Funcional Reporting],
+    Dual([Funci√≥n Reporting Etiqueta], [Funci√≥n Reporting Orden])					AS [Nivel Funcional Reporting],
 
-    Dual(ApplyMap('MAP_NivelFuncional', [FunciÛn Reporting Etiqueta],
-                                 'Unassigned'), [FunciÛn Reporting Orden])          AS [Grouped Functional],
+    Dual(ApplyMap('MAP_NivelFuncional', [Funci√≥n Reporting Etiqueta],
+                                 'Unassigned'), [Funci√≥n Reporting Orden])          AS [Grouped Functional],
 
-    //GÈnero
-    ApplyMap('Map_Texto_Genero_S', [GENDER], 'Sin asignar') 						AS [GÈnero],
+    //G√©nero
+    ApplyMap('Map_Texto_Genero_S', [GENDER], 'Sin asignar') 						AS [G√©nero],
     ApplyMap('Map_Texto_Genero_E', [GENDER], 'Unassigned') 					    	AS [Gender],
 
     
     //Rango de Edad
     Dual(
-    If(Age([Fin], DATEBIRTH) < 25, '< 25 aÒos',
-        If(Age([Fin], DATEBIRTH) >= 25 and Age([Fin], DATEBIRTH) <= 34, 'De 25 a 34 aÒos',
-            If(Age([Fin], DATEBIRTH) >= 35 and Age([Fin], DATEBIRTH) <= 44, 'De 35 a 44 aÒos',
-                If(Age([Fin], DATEBIRTH) >= 45 and Age([Fin], DATEBIRTH) <= 55, 'De 45 a 55 aÒos',
-                    If(Age([Fin], DATEBIRTH) > 55, '> 55 aÒos', 'No informado'))))),
+    If(Age([Fin], DATEBIRTH) < 25, '< 25 a√±os',
+        If(Age([Fin], DATEBIRTH) >= 25 and Age([Fin], DATEBIRTH) <= 34, 'De 25 a 34 a√±os',
+            If(Age([Fin], DATEBIRTH) >= 35 and Age([Fin], DATEBIRTH) <= 44, 'De 35 a 44 a√±os',
+                If(Age([Fin], DATEBIRTH) >= 45 and Age([Fin], DATEBIRTH) <= 55, 'De 45 a 55 a√±os',
+                    If(Age([Fin], DATEBIRTH) > 55, '> 55 a√±os', 'No informado'))))),
     If(Age([Fin], DATEBIRTH) < 25, 1,
         If(Age([Fin], DATEBIRTH) >= 25 and Age([Fin], DATEBIRTH) <= 34, 2,
             If(Age([Fin], DATEBIRTH) >= 35 and Age([Fin], DATEBIRTH) <= 44, 3,
@@ -1232,18 +1232,18 @@ LOAD
     //Puesto de SAP
 
     HRPOSITION & ' - ' & TXTMD                                                        AS [Puesto],
-    //Unidad organizativa: ¡rea de negocio
-    ApplyMap('Mapping_Unidad_Organizativa', [Date] & '_' & [ORGUNIT], 'Sin asignar')  AS [¡rea de Negocio SAP],
+    //Unidad organizativa: √Årea de negocio
+    ApplyMap('Mapping_Unidad_Organizativa', [Date] & '_' & [ORGUNIT], 'Sin asignar')  AS [√Årea de Negocio SAP],
 
     //Bonificable
-    if([Bonificable] = 'SÌ', 'Yes', if([Bonificable] = 'No', 'No', 'Unassigned'))     AS [Subsidized],
+    if([Bonificable] = 'S√≠', 'Yes', if([Bonificable] = 'No', 'No', 'Unassigned'))     AS [Subsidized],
 
-    //FormaciÛn Interna 
-    if([F.I.] = 'SÌ' or [F.I.]='Si', 'Yes', if([F.I.]='No', 'No', 'Unassigned'))      AS [Internal Training],
+    //Formaci√≥n Interna 
+    if([F.I.] = 'S√≠' or [F.I.]='Si', 'Yes', if([F.I.]='No', 'No', 'Unassigned'))      AS [Internal Training],
 
 
-    // ********* TRADUCCI”N DE CAMPOS QUE PROVIENEN DE EXCEL
-    ApplyMap('MAPPING_TRADUCCION_CAMPO_INSCRIPCION', [Estado inscripciÛn], 'Unassigned')    
+    // ********* TRADUCCI√ìN DE CAMPOS QUE PROVIENEN DE EXCEL
+    ApplyMap('MAPPING_TRADUCCION_CAMPO_INSCRIPCION', [Estado inscripci√≥n], 'Unassigned')    
                                                                                       AS [Registration status],
 
     ApplyMap('MAPPING_TRADUCCION_CAMPO_FINALIZADO', [Finalizado], 'Unassigned')       AS [Completed],
@@ -1257,10 +1257,10 @@ RESIDENT Datos_GIF;
 
 DROP TABLE Datos_GIF;
 
-DROP FIELDS [FunciÛn Etiqueta], [FunciÛn Orden], [FunciÛn Intermedia Etiqueta], [FunciÛn Intermedia Orden], [FunciÛn Reporting Etiqueta], [FunciÛn Reporting Orden] FROM Datos_GIF_Final;
+DROP FIELDS [Funci√≥n Etiqueta], [Funci√≥n Orden], [Funci√≥n Intermedia Etiqueta], [Funci√≥n Intermedia Orden], [Funci√≥n Reporting Etiqueta], [Funci√≥n Reporting Orden] FROM Datos_GIF_Final;
 
 
-// ************************ ASIGNACI”N DE ATRIBUTOS DE FORMA MANUAL A EMPLEADOS QUE NO EST¡N EN SAP  ************************ //
+// ************************ ASIGNACI√ìN DE ATRIBUTOS DE FORMA MANUAL A EMPLEADOS QUE NO EST√ÅN EN SAP  ************************ //
 
 
 
@@ -1277,35 +1277,35 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
     LOAD
 
         RowNo()																	AS AutoId,
-        'SERVICIOS MEDIO AMBIENTALES' 											AS [¡rea de negocio],	
-        ApplyMap('MAPPING_PAISES', UPPER(TRIM([PaÌs])), [PaÌs])					AS [PaÌs_Fichero], //////
+        'SERVICIOS MEDIO AMBIENTALES' 											AS [√Årea de negocio],	
+        ApplyMap('MAPPING_PAISES', UPPER(TRIM([Pa√≠s])), [Pa√≠s])					AS [Pa√≠s_Fichero], //////
         
         alt(num(num#([ID Empleado])), [ID Empleado]) 							AS [ID Empleado],
         
         
-        //Generamos una clave ˙nica para cada formaciÛn dado que no tienen el Id de GIF y es un campo vital para   
+        //Generamos una clave √∫nica para cada formaci√≥n dado que no tienen el Id de GIF y es un campo vital para   
         'NOGIF'&'_'&RowNo()&'_'&Fichero_Origen									AS [Id],
         '$(vNoInformadoString)'													AS [NIF],
          
          [ID Empleado] & ' - ' & UPPER(Nombre) & ' '
-         			& UPPER(  Apll.1∫) & ' ' & UPPER(  Apll.2∫)					AS [Nombre Completo],
+         			& UPPER(  Apll.1¬∫) & ' ' & UPPER(  Apll.2¬∫)					AS [Nombre Completo],
         '$(vNoInformadoString)'													AS [CIF],
         '$(vNoInformadoString)'													AS [Empresa],
-        ApplyMap('MAPPING_PAISES', UPPER(TRIM([PaÌs])), [PaÌs])				AS [AgrupaciÛn],
+        ApplyMap('MAPPING_PAISES', UPPER(TRIM([Pa√≠s])), [Pa√≠s])				AS [Agrupaci√≥n],
 
        ApplyMap('MAPPING_FORMACION_INTERNA', UPPER(TRIM([F.I.])))				AS [F.I.],
 
         Pick(
             Match(
                 ApplyMap('MAPPING_FORMACION_INTERNA', UPPER(TRIM([F.I.])), 'Sin asignar'),
-                'SÌ', 'No'
+                'S√≠', 'No'
             ), 
-                'FormaciÛn interna', 
-                'FormaciÛn externa')                                            AS [Tipo de acciÛn],
+                'Formaci√≥n interna', 
+                'Formaci√≥n externa')                                            AS [Tipo de acci√≥n],
 
  
-        'NO_GIF'&' - ' & Autonumber([DenominaciÛn AF])				            AS [AF],
-        'NO_GIF'&' - ' & Autonumber([DenominaciÛn AF])					        AS [G],
+        'NO_GIF'&' - ' & Autonumber([Denominaci√≥n AF])				            AS [AF],
+        'NO_GIF'&' - ' & Autonumber([Denominaci√≥n AF])					        AS [G],
     // 	Floor(Date(Date#("COURSE START DATE 
     // (mandatory)", 'DD/MM/YYYY'), 'DD/MM/YYYY'))
     // 										AS [Date],
@@ -1323,25 +1323,25 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '$(vNoInformadoString)'																				AS [Fecha n.],
         '$(vNoInformadoString)'				AS [CCC],
         Zona								AS [Zona],
-        '$(vNoInformadoString)'				AS [DelegaciÛn],
+        '$(vNoInformadoString)'				AS [Delegaci√≥n],
         '$(vNoInformadoString)'				AS [Centro de trabajo],
-        '$(vNoInformadoString)'				AS [DirecciÛn General],
-        '$(vNoInformadoString)'				AS [DivisiÛn Financiera],
-        '$(vNoInformadoString)'				AS [PaÌs (C.T.)],
-        '$(vNoInformadoString)'				AS [RegiÛn (C.T.)],
-        '$(vNoInformadoString)'				AS [PoblaciÛn (C.T.)],
+        '$(vNoInformadoString)'				AS [Direcci√≥n General],
+        '$(vNoInformadoString)'				AS [Divisi√≥n Financiera],
+        '$(vNoInformadoString)'				AS [Pa√≠s (C.T.)],
+        '$(vNoInformadoString)'				AS [Regi√≥n (C.T.)],
+        '$(vNoInformadoString)'				AS [Poblaci√≥n (C.T.)],
         '$(vNoInformadoString)'				AS [Familia puestos],
         '$(vNoInformadoString)'				AS [Costes directos],
         '$(vNoInformadoString)'				AS [Costes indirectos],
-        '$(vNoInformadoString)'				AS [Costes organizaciÛn],
+        '$(vNoInformadoString)'				AS [Costes organizaci√≥n],
         '$(vNoInformadoString)'				AS [Costes elegibles],
         '$(vNoInformadoString)'				AS [Costes elegibles admitidos],
         '$(vNoInformadoString)'			    AS [Costes Salariales],
-        '$(vNoInformadoString)'				AS [BonificaciÛn aplicada],
+        '$(vNoInformadoString)'				AS [Bonificaci√≥n aplicada],
         '$(vNoInformadoString)'				AS [CF],
-        '$(vNoInformadoString)'				AS [Mes ImputaciÛn],
-        'Inscrito'							AS [Estado inscripciÛn],
-        '$(vNoInformadoString)'				AS [ClasificaciÛn],
+        '$(vNoInformadoString)'				AS [Mes Imputaci√≥n],
+        'Inscrito'							AS [Estado inscripci√≥n],
+        '$(vNoInformadoString)'				AS [Clasificaci√≥n],
         'Finalizado'						AS Finalizado,
         CAPITALIZE(TRIM(Bonificable))		AS Bonificable,
         '$(vNoInformadoString)'				AS CEV,
@@ -1351,17 +1351,17 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '$(vNoInformadoString)'				AS [G. Bonificable],
         ApplyMap('MAPPING_MODALIDAD', UPPER(TRIM(Modalidad)), Modalidad)	AS [Modalidad],
 
-        [DenominaciÛn AF]					AS [Denominacion AF],
+        [Denominaci√≥n AF]					AS [Denominacion AF],
         
         0									AS [HT],
-        [DuraciÛn Curso]					AS [HP],
+        [Duraci√≥n Curso]					AS [HP],
         Perfil_AF							AS [Perfil_AF],
         
         //Eliminamos espacios para corregir acciones formativas que no se separan correctamente
-        trim(subfield(ApplyMap('MAPPING_TEXTO_AREA_CONOCIMIENTO', text(replace(UPPER("¡rea de conocimiento"), ' ', '')), "¡rea de conocimiento"), '_', 1))
-                                            AS [¡rea de conocimiento],
-        '$(vNoInformadoString)'				AS [CategorÌa],
-        '$(vNoInformadoString)'				AS SubcategorÌa,
+        trim(subfield(ApplyMap('MAPPING_TEXTO_AREA_CONOCIMIENTO', text(replace(UPPER("√Årea de conocimiento"), ' ', '')), "√Årea de conocimiento"), '_', 1))
+                                            AS [√Årea de conocimiento],
+        '$(vNoInformadoString)'				AS [Categor√≠a],
+        '$(vNoInformadoString)'				AS Subcategor√≠a,
         '$(vNoInformadoString)'				AS [Especialidad],
 
 
@@ -1369,12 +1369,12 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         Dual('No informado', 6)             AS [Rango de edad],
         Dual('Unassigned', 6)               AS [Age Range],
         
-        if(Sexo = 'F', 'Femenino', if(Sexo = 'M', 'Masculino', 'Desconocido'))      AS [GÈnero],
+        if(Sexo = 'F', 'Femenino', if(Sexo = 'M', 'Masculino', 'Desconocido'))      AS [G√©nero],
 
         if(Sexo = 'F', 'Female', if(Sexo = 'M', 'Male', 'Unknown'))                 AS [Gender],
 
-        //¡rea negocio SAP
-        'Sin asignar'                                                                                   AS [¡rea de Negocio SAP],
+        //√Årea negocio SAP
+        'Sin asignar'                                                                                   AS [√Årea de Negocio SAP],
 
         //Estado del empleado
         'Sin asignar'                                                                                   AS [Estado del empleado],
@@ -1383,10 +1383,10 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
 
 
         //Bonificable
-        if(trim(Bonificable)='SÌ' or trim(Bonificable)='Si', 'Yes', 
+        if(trim(Bonificable)='S√≠' or trim(Bonificable)='Si', 'Yes', 
                         if(trim(Bonificable)='No', 'No', 'Unassigned'))                                 AS [Subsidized],
 
-        pick(match(ApplyMap('MAPPING_FORMACION_INTERNA', UPPER(TRIM([F.I.]))), 'SÌ', 'No'),
+        pick(match(ApplyMap('MAPPING_FORMACION_INTERNA', UPPER(TRIM([F.I.]))), 'S√≠', 'No'),
     	'Yes', 'No')															                        AS [Internal Training],
 
         dual(
@@ -1400,7 +1400,7 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
         '1'                                                                                         AS [Flag_Empleados_Manuales],
 
 
-        // ********* TRADUCCI”N DE CAMPOS QUE PROVIENEN DE EXCEL
+        // ********* TRADUCCI√ìN DE CAMPOS QUE PROVIENEN DE EXCEL
         ApplyMap('MAPPING_TRADUCCION_CAMPO_INSCRIPCION', 'Inscrito', 'Unassigned')    
                                                                                                  AS [Registration status],
                                                                                         
@@ -1411,13 +1411,13 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
 
         ApplyMap('MAPPING_TRADUCCION_CAMPO_PERFIL_AF', trim([Perfil_AF]), 'Unassigned')         AS [Training Action Profile],
 
-        ApplyMap('MAPPING_PAISES', UPPER(TRIM([PaÌs])), [PaÌs])					AS [PaÌs Sociedad],
+        ApplyMap('MAPPING_PAISES', UPPER(TRIM([Pa√≠s])), [Pa√≠s])					AS [Pa√≠s Sociedad],
 
 
 
          
         Fichero_Origen,
-        'Ficheros Resto PaÌses'             AS Marca_ID_Empleado,
+        'Ficheros Resto Pa√≠ses'             AS Marca_ID_Empleado,
 
         'Fichero'                           AS Origen
         
@@ -1426,7 +1426,7 @@ IF FileSize('$(vQVD_Path_L0)/L0_EXCEL_M_FORMACION_FUERA_GIF_$(vYear).qvd') > 0 T
     
     WHERE 
     
-    //Solo incluimos empleados, dado que se les buscar· sus atributos en SAP
+    //Solo incluimos empleados, dado que se les buscar√° sus atributos en SAP
    	WILDMATCH([ID Empleado], 'NOSAP*')
     ;
 
@@ -1437,16 +1437,16 @@ END IF
 
 
 
-//A los agregados de MA (empiezan por U) y los empleados sin ID, no est·n en SAP, hay que tratarlos por separado...
+//A los agregados de MA (empiezan por U) y los empleados sin ID, no est√°n en SAP, hay que tratarlos por separado...
 Concatenate(Datos_GIF_Agregados_Y_Empleados_Nulos)
 LOAD    
 
     [Marca_ID_Empleado],
-    //Identificador ˙nico del QVD
+    //Identificador √∫nico del QVD
     RowNo()                                                                                         AS AutoId,
     
-    //AÒo,
-    NombreAreaNegocio                                                                               AS [¡rea de negocio],
+    //A√±o,
+    NombreAreaNegocio                                                                               AS [√Årea de negocio],
 
     [ID Empleado],
     //if(ISNULL([ID Empleado]) OR len(trim([ID Empleado]))=0 OR num([ID Empleado])='0', 
@@ -1456,16 +1456,16 @@ LOAD
     [ID Empleado Original GIF],
     trim(NIF)																						AS [NIF],
     //if(ISNULL([ID Empleado]) OR len(trim([ID Empleado]))=0 OR num([ID Empleado])='0', 
-    //				ApplyMap('MAPPING_DNI_ID_EMPLEADO', trim(NIF), null()), [ID Empleado]) & ' - ' & upper(Nombre) & ' ' & upper([Apll.1∫]) & ' ' & upper([Apll.2∫])							
+    //				ApplyMap('MAPPING_DNI_ID_EMPLEADO', trim(NIF), null()), [ID Empleado]) & ' - ' & upper(Nombre) & ' ' & upper([Apll.1¬∫]) & ' ' & upper([Apll.2¬∫])							
     //                                                                                              AS [Nombre Completo],
     alt(num([ID Empleado]), [ID Empleado]) & 
-            ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1∫]) & ' ' & UPPER([Apll.2∫])	                AS [Nombre Completo],
+            ' - ' & UPPER(Nombre) & ' ' & UPPER([Apll.1¬∫]) & ' ' & UPPER([Apll.2¬∫])	                AS [Nombre Completo],
     trim(CIF)																						AS [CIF],
     if(trim(Empresa)='', 'No informado', trim(Empresa))												AS Empresa,	
-    trim(AgrupaciÛn)																				AS [AgrupaciÛn],
+    trim(Agrupaci√≥n)																				AS [Agrupaci√≥n],
     trim(F.I.)                                                                                      AS [F.I.],
-    if(trim(F.I.) ='SÌ' or trim(F.I.)='Si', 'FormaciÛn interna', 
-    		If(trim(F.I.)='No', 'FormaciÛn externa', 'FormaciÛn mixta'))							AS [Tipo de acciÛn],
+    if(trim(F.I.) ='S√≠' or trim(F.I.)='Si', 'Formaci√≥n interna', 
+    		If(trim(F.I.)='No', 'Formaci√≥n externa', 'Formaci√≥n mixta'))							AS [Tipo de acci√≥n],
 
     trim(AF)																						AS [AF],
     trim(G)																							AS [G],
@@ -1480,54 +1480,54 @@ LOAD
     trim([NE])																						AS [NE],
     trim([CCC])																						AS [CCC],
     if(trim([Zona]) = '', 'No informado', trim([Zona]))												AS [Zona],
-    if(trim([DelegaciÛn]) = '', 'No informado', trim([DelegaciÛn]))									AS [DelegaciÛn],
+    if(trim([Delegaci√≥n]) = '', 'No informado', trim([Delegaci√≥n]))									AS [Delegaci√≥n],
     trim([Centro de trabajo])																		AS [Centro de trabajo],
-    trim([DirecciÛn General])																		AS [DirecciÛn General],
-    trim([DivisiÛn Financiera])																		AS [DivisiÛn Financiera],
-    trim([Clave OrganizaciÛn])																		AS [Clave OrganizaciÛn],
+    trim([Direcci√≥n General])																		AS [Direcci√≥n General],
+    trim([Divisi√≥n Financiera])																		AS [Divisi√≥n Financiera],
+    trim([Clave Organizaci√≥n])																		AS [Clave Organizaci√≥n],
 
     trim([Puesto])																					AS Puesto,
-    trim([PaÌs (C.T.)])																				AS [PaÌs (C.T.)],
-    trim([RegiÛn (C.T.)])																			AS [RegiÛn (C.T.)],
-    trim([PoblaciÛn (C.T.)])																		AS [PoblaciÛn (C.T.)],
+    trim([Pa√≠s (C.T.)])																				AS [Pa√≠s (C.T.)],
+    trim([Regi√≥n (C.T.)])																			AS [Regi√≥n (C.T.)],
+    trim([Poblaci√≥n (C.T.)])																		AS [Poblaci√≥n (C.T.)],
     if(trim([Familia puestos]) = '', 'No informado', [Familia puestos])								AS [Familia puestos],
     trim([CD])																						AS [Costes directos],
 	trim([CI]) 																						AS [Costes indirectos],
-	trim([CO]) 																						AS [Costes organizaciÛn],
+	trim([CO]) 																						AS [Costes organizaci√≥n],
 	trim([CE]) 																						AS [Costes elegibles],
 	trim([CEA]) 																					AS [Costes elegibles admitidos],
-	trim([BA]) 																						AS [BonificaciÛn aplicada],
+	trim([BA]) 																						AS [Bonificaci√≥n aplicada],
     trim([CS])                                                                                      AS [Costes Salariales],
 	trim([CF]) 																						AS [CF],
-    trim([Mes])																						AS [Mes ImputaciÛn],
-    trim([Estado inscripciÛn])																		AS [Estado inscripciÛn],
-    trim([ClasificaciÛn])																			AS [ClasificaciÛn],
+    trim([Mes])																						AS [Mes Imputaci√≥n],
+    trim([Estado inscripci√≥n])																		AS [Estado inscripci√≥n],
+    trim([Clasificaci√≥n])																			AS [Clasificaci√≥n],
     trim([Finalizado])																				AS [Finalizado],
-    if(trim(Bonificable)='SÌ' or trim(Bonificable)='Si', 'SÌ', 'No')								AS [Bonificable],
+    if(trim(Bonificable)='S√≠' or trim(Bonificable)='Si', 'S√≠', 'No')								AS [Bonificable],
     trim([CEV])																						AS [CEV],
     trim([DIP])																						AS [DIP],
     trim([CP])																						AS [CP],
     trim([G. Anulado])																			    AS [G. Anulado],
     trim([G. Bonificable])																			AS [G. Bonificable],
     trim([Modalidad])																				AS [Modalidad],
-    trim([DenominaciÛn AF])																			AS [Denominacion AF],
+    trim([Denominaci√≥n AF])																			AS [Denominacion AF],
     if(len(trim([HP])) =0,   0,	num([HP])) 															AS [HP],
     if(isnull([HT]), 0, num([HT]))																	AS [HT],
     if(trim([Perfil (G)])='', 'No informado', trim([Perfil (G)]))									AS [Perfil_AF],
-    if(trim([¡rea de conocimiento])='', 'No informado', trim([¡rea de conocimiento]))				AS [¡rea de conocimiento],
-    trim([CategorÌa])																				AS [CategorÌa],
-    trim([SubcategorÌa])																			AS [SubcategorÌa],
+    if(trim([√Årea de conocimiento])='', 'No informado', trim([√Årea de conocimiento]))				AS [√Årea de conocimiento],
+    trim([Categor√≠a])																				AS [Categor√≠a],
+    trim([Subcategor√≠a])																			AS [Subcategor√≠a],
     trim([Especialidad])																			AS [Especialidad],
 
     // ****************** Campos a mano ****************** (OBTENIDOS DE SAP)
 
     //Rango de Edad
     Dual(
-    If(Age([Fin], Date([Fecha n.])) < 25, '< 25 aÒos',
-        If(Age([Fin], Date([Fecha n.])) >= 25 and Age([Fin], Date([Fecha n.])) <= 34, 'De 25 a 34 aÒos',
-            If(Age([Fin], Date([Fecha n.])) >= 35 and Age([Fin], Date([Fecha n.])) <= 44, 'De 35 a 44 aÒos',
-                If(Age([Fin], Date([Fecha n.])) >= 45 and Age([Fin], Date([Fecha n.])) <= 55, 'De 45 a 55 aÒos',
-                    If(Age([Fin], Date([Fecha n.])) > 55, '> 55 aÒos', 'No informado'))))),
+    If(Age([Fin], Date([Fecha n.])) < 25, '< 25 a√±os',
+        If(Age([Fin], Date([Fecha n.])) >= 25 and Age([Fin], Date([Fecha n.])) <= 34, 'De 25 a 34 a√±os',
+            If(Age([Fin], Date([Fecha n.])) >= 35 and Age([Fin], Date([Fecha n.])) <= 44, 'De 35 a 44 a√±os',
+                If(Age([Fin], Date([Fecha n.])) >= 45 and Age([Fin], Date([Fecha n.])) <= 55, 'De 45 a 55 a√±os',
+                    If(Age([Fin], Date([Fecha n.])) > 55, '> 55 a√±os', 'No informado'))))),
     If(Age([Fin], Date([Fecha n.])) < 25, 1,
         If(Age([Fin], Date([Fecha n.])) >= 25 and Age([Fin], Date([Fecha n.])) <= 34, 2,
             If(Age([Fin], Date([Fecha n.])) >= 35 and Age([Fin], Date([Fecha n.])) <= 44, 3,
@@ -1548,25 +1548,25 @@ LOAD
                     If(Age([Fin], Date([Fecha n.])) > 55, 5, 6)))))
     ) 																				                AS [Age Range],
 
-    //GÈnero/Sexo
+    //G√©nero/Sexo
 
-    if(S = 'H', 'Masculino', if(S='M', 'Femenino', 'Desconocido'))                                  AS [GÈnero],
+    if(S = 'H', 'Masculino', if(S='M', 'Femenino', 'Desconocido'))                                  AS [G√©nero],
     if(S = 'H', 'Male', if(S='M', 'Female', 'Unknown'))                                          AS [Gender],
 
-    //¡rea negocio SAP
-    'Sin asignar'                                                                                   AS [¡rea de Negocio SAP],
+    //√Årea negocio SAP
+    'Sin asignar'                                                                                   AS [√Årea de Negocio SAP],
 
     //Estado del empleado
     'Sin asignar'                                                                                   AS [Estado del empleado],
     'Unassigned'                                                                                    AS [Employee Status],
 
     //Bonificable
-    if(trim(Bonificable)='SÌ' or trim(Bonificable)='Si', 'Yes', 
+    if(trim(Bonificable)='S√≠' or trim(Bonificable)='Si', 'Yes', 
                     if(trim(Bonificable)='No', 'No', 'Unassigned'))                                 AS [Subsidized],
 
 
-    //FormaciÛn Interna
-     if([F.I.] = 'SÌ' or [F.I.]='Si', 'Yes', if([F.I.]='No', 'No', 'Unassigned'))                   AS [Internal Training],
+    //Formaci√≥n Interna
+     if([F.I.] = 'S√≠' or [F.I.]='Si', 'Yes', if([F.I.]='No', 'No', 'Unassigned'))                   AS [Internal Training],
 
 
     // Nivel Funcional
@@ -1580,13 +1580,13 @@ LOAD
     num(trim(subfield([Reporting NF],'-',1))))                                                      AS [Grouped Functional],
 
 
-    //Creamos esta flag para identificar r·pidamente en el front a estos empleados (agregados, ID nulos)
+    //Creamos esta flag para identificar r√°pidamente en el front a estos empleados (agregados, ID nulos)
     '1'                                                                                            AS [Flag_Empleados_Manuales],
 
 
 
-    // ********* TRADUCCI”N DE CAMPOS QUE PROVIENEN DE EXCEL
-    ApplyMap('MAPPING_TRADUCCION_CAMPO_INSCRIPCION', [Estado inscripciÛn], 'Unassigned')    
+    // ********* TRADUCCI√ìN DE CAMPOS QUE PROVIENEN DE EXCEL
+    ApplyMap('MAPPING_TRADUCCION_CAMPO_INSCRIPCION', [Estado inscripci√≥n], 'Unassigned')    
                                                                                              AS [Registration status],
                                                                                       
     ApplyMap('MAPPING_TRADUCCION_CAMPO_FINALIZADO', [Finalizado], 'Unassigned')              AS [Completed],
@@ -1595,7 +1595,7 @@ LOAD
 
     ApplyMap('MAPPING_TRADUCCION_CAMPO_PERFIL_AF', trim([Perfil (G)]), 'Unassigned')         AS [Training Action Profile],
 
-    //CÛdigo Sociedad para buscar el paÌs para el INF
+    //C√≥digo Sociedad para buscar el pa√≠s para el INF
     trim([C.I Empresa])                                                                      AS [COMP_CODE],
 
 
@@ -1615,7 +1615,7 @@ AND (
 
  OR
 
-    //En la fecha de inicio de la formaciÛn, la persona no tenÌa un contrato activo (no existe en Incorpora)
+    //En la fecha de inicio de la formaci√≥n, la persona no ten√≠a un contrato activo (no existe en Incorpora)
     [ID Empleado] = '00000000'
 
 OR 
@@ -1624,7 +1624,7 @@ OR
 
 
 
-    //A partir de la integraciÛn full de GIF con Incorpora (mayo 2025), los empleados que no est·n en SAP vienen como NOSAP:<DNI> y PRELAB:<DNI>
+    //A partir de la integraci√≥n full de GIF con Incorpora (mayo 2025), los empleados que no est√°n en SAP vienen como NOSAP:<DNI> y PRELAB:<DNI>
 OR WildMatch([ID Empleado], '*NOSAP*', '*PRELAB*', '*OLD*')
 )
 
@@ -1636,7 +1636,7 @@ NoConcatenate
 
 
 Concatenate(Datos_GIF_Final)
-//A los agregados de MA (empiezan por U) y los empleados sin ID, no est·n en SAP, hay que tratarlos por separado...
+//A los agregados de MA (empiezan por U) y los empleados sin ID, no est√°n en SAP, hay que tratarlos por separado...
 Datos_GIF_Agregados_Y_Empleados_Nulos_Final:
 LOAD
     *
@@ -1655,14 +1655,14 @@ DROP TABLE Datos_GIF_Final;
 
 
 
-// Asignamos el paÌs de la sociedad y el texto del paÌs de la sociedad
+// Asignamos el pa√≠s de la sociedad y el texto del pa√≠s de la sociedad
 [Datos_GIF_Pais_Sociedad]:
 LOAD 
     *
 FROM
     '$(vQVD_Path_L1)/L1_QVD_T_GIF_$(vYear).qvd'(qvd)
     
-    //Solo se toman registros del aÒo actual
+    //Solo se toman registros del a√±o actual
 
     WHERE
          Year(Date) = $(vYear)
@@ -1671,7 +1671,7 @@ FROM
 ;
 
 
-//DROP FIELD [PaÌs Sociedad];
+//DROP FIELD [Pa√≠s Sociedad];
 
 
 
@@ -1686,7 +1686,7 @@ FROM [$(vQVD_Path_L0)/L0_SAP_M_MCOMP_CODE.qvd]
 LEFT JOIN(Datos_GIF_Pais_Sociedad)
 LOAD
     COUNTRY,
-    TXTSH			as [PaÌs Sociedad]
+    TXTSH			as [Pa√≠s Sociedad]
 FROM [$(vQVD_Path_L0)/L0_SAP_M_T_COUNTRY.qvd]
 (qvd);
 
@@ -1699,7 +1699,7 @@ LOAD
 FROM
     '$(vQVD_Path_L1)/L1_QVD_T_GIF_$(vYear).qvd'(qvd)
     
-    //Solo se toman registros del aÒo actual
+    //Solo se toman registros del a√±o actual
 
 WHERE
     Year(Date) = $(vYear)
